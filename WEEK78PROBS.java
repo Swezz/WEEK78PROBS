@@ -2,23 +2,30 @@ import java.util.Scanner;
 
 public class WEEK78PROBS {
 
-    public static double calculateRounds(double side1, double side2, double side3) {
-        double perimeter     = side1 + side2 + side3; 
-        double targetMeters  = 5000;                  
-        return targetMeters / perimeter;
+    public static int checkSign(int number) {
+        if (number < 0) {
+            return -1;
+        } else if (number > 0) {
+            return 1;
+        } else {
+            return 0;
+        }
     }
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        double side1 = input.nextDouble();
-        double side2 = input.nextDouble();
-        double side3 = input.nextDouble();
+        int number = input.nextInt();
 
-        double rounds = calculateRounds(side1, side2, side3);
+        int result = checkSign(number);
 
-        System.out.println("The total number of rounds the athlete will run is "
-                + rounds + " to complete 5 km");
+        if (result == 1) {
+            System.out.println(number + " is a Positive number");
+        } else if (result == -1) {
+            System.out.println(number + " is a Negative number");
+        } else {
+            System.out.println(number + " is Zero");
+        }
 
         input.close();
     }
