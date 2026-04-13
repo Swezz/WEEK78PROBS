@@ -1,28 +1,55 @@
-import java.util.Scanner;
+import java.util.Random;
 
 public class WEEK78PROBS {
 
-    public static boolean isLeapYear(int year) {
-        if (year < 1582) {
-            return false;
+    public static int findSum(int[] heights) {
+        int sum = 0;
+        for (int height : heights) {
+            sum += height;
         }
-        return (year % 400 == 0) || (year % 4 == 0 && year % 100 != 0);
+        return sum;
+    }
+
+    public static double findMean(int[] heights) {
+        return (double) findSum(heights) / heights.length;
+    }
+
+    public static int findShortest(int[] heights) {
+        int shortest = heights[0];
+        for (int height : heights) {
+            if (height < shortest) {
+                shortest = height;
+            }
+        }
+        return shortest;
+    }
+
+    public static int findTallest(int[] heights) {
+        int tallest = heights[0];
+        for (int height : heights) {
+            if (height > tallest) {
+                tallest = height;
+            }
+        }
+        return tallest;
     }
 
     public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
+        int[] heights = new int[11];
+        Random random = new Random();
 
-        int year = input.nextInt();
-
-        if (year < 1582) {
-            System.out.println("The year " + year
-                    + " is not valid. Gregorian calendar starts from 1582.");
-        } else if (isLeapYear(year)) {
-            System.out.println("The year " + year + " is a Leap Year");
-        } else {
-            System.out.println("The year " + year + " is not a Leap Year");
+        for (int i = 0; i < heights.length; i++) {
+            heights[i] = 150 + random.nextInt(101); 
         }
 
-        input.close();
+        System.out.print("Player heights (cm): ");
+        for (int height : heights) {
+            System.out.print(height + " ");
+        }
+        System.out.println();
+
+        System.out.println("Shortest height: " + findShortest(heights) + " cm");
+        System.out.println("Tallest height:  " + findTallest(heights)  + " cm");
+        System.out.printf("Mean height:     %.2f cm%n", findMean(heights));
     }
 }
