@@ -2,23 +2,19 @@ import java.util.Scanner;
 
 public class WEEK78PROBS {
 
-    public static double calculateSimpleInterest(double principal, double rate, double time) {
-        return principal * rate * time / 100;
+    public static int calculateHandshakes(int numberOfStudents) {
+        return (numberOfStudents * (numberOfStudents - 1)) / 2;
     }
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        double principal = input.nextDouble();
-        double rate      = input.nextDouble();
-        double time      = input.nextDouble();
+        int numberOfStudents = input.nextInt();
 
-        double simpleInterest = calculateSimpleInterest(principal, rate, time);
+        int maxHandshakes = calculateHandshakes(numberOfStudents);
 
-        System.out.println("The Simple Interest is " + simpleInterest
-                + " for Principal " + principal
-                + ", Rate of Interest " + rate
-                + " and Time " + time);
+        System.out.println("The maximum number of handshakes among "
+                + numberOfStudents + " students is " + maxHandshakes);
 
         input.close();
     }
