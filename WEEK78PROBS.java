@@ -2,31 +2,25 @@ import java.util.Scanner;
 
 public class WEEK78PROBS {
 
-    public static int sumRecursive(int n) {
-        if (n <= 1) {
-            return n;
+    public static boolean isLeapYear(int year) {
+        if (year < 1582) {
+            return false;
         }
-        return n + sumRecursive(n - 1);
-    }
-
-    public static int sumFormula(int n) {
-        return n * (n + 1) / 2;
+        return (year % 400 == 0) || (year % 4 == 0 && year % 100 != 0);
     }
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        int number = input.nextInt();
+        int year = input.nextInt();
 
-        if (number < 1) {
-            System.out.println(number + " is not a Natural number");
+        if (year < 1582) {
+            System.out.println("The year " + year
+                    + " is not valid. Gregorian calendar starts from 1582.");
+        } else if (isLeapYear(year)) {
+            System.out.println("The year " + year + " is a Leap Year");
         } else {
-            int recursiveResult = sumRecursive(number);
-            int formulaResult   = sumFormula(number);
-
-            System.out.println("Sum using Recursion: " + recursiveResult);
-            System.out.println("Sum using Formula:   " + formulaResult);
-            System.out.println("Both results match:  " + (recursiveResult == formulaResult));
+            System.out.println("The year " + year + " is not a Leap Year");
         }
 
         input.close();
