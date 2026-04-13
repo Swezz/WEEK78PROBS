@@ -2,14 +2,15 @@ import java.util.Scanner;
 
 public class WEEK78PROBS {
 
-    public static int checkSign(int number) {
-        if (number < 0) {
-            return -1;
-        } else if (number > 0) {
-            return 1;
-        } else {
-            return 0;
+    public static int sumRecursive(int n) {
+        if (n <= 1) {
+            return n;
         }
+        return n + sumRecursive(n - 1);
+    }
+
+    public static int sumFormula(int n) {
+        return n * (n + 1) / 2;
     }
 
     public static void main(String[] args) {
@@ -17,14 +18,15 @@ public class WEEK78PROBS {
 
         int number = input.nextInt();
 
-        int result = checkSign(number);
-
-        if (result == 1) {
-            System.out.println(number + " is a Positive number");
-        } else if (result == -1) {
-            System.out.println(number + " is a Negative number");
+        if (number < 1) {
+            System.out.println(number + " is not a Natural number");
         } else {
-            System.out.println(number + " is Zero");
+            int recursiveResult = sumRecursive(number);
+            int formulaResult   = sumFormula(number);
+
+            System.out.println("Sum using Recursion: " + recursiveResult);
+            System.out.println("Sum using Formula:   " + formulaResult);
+            System.out.println("Both results match:  " + (recursiveResult == formulaResult));
         }
 
         input.close();
